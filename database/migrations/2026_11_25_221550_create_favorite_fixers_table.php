@@ -11,10 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('countries', function (Blueprint $table) {
+        Schema::create('favorite_fixers', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->timestamps();
+
+            $table->foreignId('client_id')->constrained();
+
+            $table->foreignId('fixer_id')->constrained();
+
+            $table->unique(['client_id', 'fixer_id']);
         });
     }
 
@@ -23,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('countries');
+        Schema::dropIfExists('favorite_fixers');
     }
 };

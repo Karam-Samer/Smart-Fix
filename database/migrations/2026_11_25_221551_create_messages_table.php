@@ -11,11 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('taggables', function (Blueprint $table) {
-            $table->foreignId('tag_id')->constrained();
-            $table->foreignId('taggable_id');
-            $table->string('taggable_type');
-            $table->unique(['tag_id', 'taggable_id', 'taggable_type']);
+        Schema::create('messages', function (Blueprint $table) {
+            $table->id();
+
+            $table->foreignId('order_id')->constrained();
+
+            $table->morphs('sender');
+            $table->morphs('receiver');
+
+            $table->text('message');
+            $table->string('attachment')->nullable();
+
             $table->timestamps();
         });
     }
@@ -25,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('taggables');
+        Schema::dropIfExists('messages');
     }
 };

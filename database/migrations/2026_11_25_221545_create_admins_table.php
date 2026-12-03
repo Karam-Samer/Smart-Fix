@@ -13,12 +13,15 @@ return new class extends Migration
     {
         Schema::create('admins', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->string('password');
-            $table->boolean('online')->default(false);
-            $table->boolean('ban')->default(false);
+            $table->string('name', 255);
+            $table->string('email', 255)->unique();
+            $table->string('password', 255);
+            $table->enum('gender', ['male', 'female']);
+            $table->string('photo', 255)->nullable();
+            $table->timestamp('email_verified_at')->nullable();
             $table->rememberToken();
+            $table->boolean('online')->default(false);
+            $table->boolean('is_banned')->default(false);
             $table->timestamps();
         });
     }

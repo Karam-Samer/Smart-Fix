@@ -11,21 +11,20 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('students', function (Blueprint $table) {
+        Schema::create('clients', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('country_id')->constrained();
             $table->string('name');
             $table->string('email')->unique();
             $table->string('password');
             $table->enum('gender', ['male', 'female']);
-            $table->unsignedInteger('age');
+            $table->date('birth_date');
+            $table->string('address');
             $table->string('phone')->unique();
-            $table->string('image')->nullable();
+            $table->string('photo')->nullable();
+            $table->decimal('wallet', 10, 2)->default(0);
             $table->boolean('online')->default(false);
-            $table->boolean('ban')->default(false);
-            $table->rememberToken();
+            $table->boolean('is_banned')->default(false);
             $table->timestamps();
-            $table->softDeletes();
         });
     }
 
@@ -34,6 +33,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('students');
+        Schema::dropIfExists('clients');
     }
 };
